@@ -1,0 +1,274 @@
+/* =====================================================================
+   AP E-Commerce — CSS fonte (Tailwind). Compila para assets/css/app.css
+   Identidade: branco limpo, azul eléctrico → ciano do logo, formas
+   inclinadas (as diagonais do "AP") e botões em pílula.
+   ===================================================================== */
+
+@font-face { font-family: 'Manrope'; font-weight: 400; font-display: swap; src: url('../fonts/manrope-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 500; font-display: swap; src: url('../fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-display: swap; src: url('../fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-display: swap; src: url('../fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 600; font-display: swap; src: url('../fonts/sora-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 700; font-display: swap; src: url('../fonts/sora-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 800; font-display: swap; src: url('../fonts/sora-latin-800-normal.woff2') format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------
+   Tokens de cor (RGB) — claro / escuro
+   .zona-escura reutiliza os tokens escuros numa secção de uma página clara.
+   --------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --fundo: 255 255 255;        /* branco puro */
+    --superficie: 255 255 255;   /* cartões */
+    --elevado: 242 246 253;      /* chips, fundos de apoio (azul muito claro) */
+    --linha: 225 231 243;
+    --tinta: 8 22 72;            /* azul-marinho do "E-COMMERCE" do logo */
+    --suave: 82 96 134;
+    --marca: 0 92 240;           /* azul eléctrico do "AP" */
+    --marca-forte: 0 64 196;
+    --marca-suave: 230 240 255;
+    --ciano: 0 194 255;          /* ponta ciano do "P" — só decoração/gradientes */
+    --coral: 222 22 92;          /* framboesa — promoções / desconto */
+    --coral-suave: 253 232 240;
+    --sucesso: 4 135 86;
+    --aviso: 186 112 0;
+    color-scheme: light;
+  }
+  .dark, .zona-escura {
+    --fundo: 5 11 31;
+    --superficie: 11 19 46;
+    --elevado: 19 30 66;
+    --linha: 33 47 92;
+    --tinta: 236 242 255;
+    --suave: 150 166 206;
+    --marca: 70 150 255;
+    --marca-forte: 120 182 255;
+    --marca-suave: 14 36 92;
+    --ciano: 34 211 255;
+    --coral: 240 56 116;
+    --coral-suave: 72 18 44;
+    --sucesso: 52 199 130;
+    --aviso: 245 175 50;
+    color-scheme: dark;
+  }
+  .zona-escura { color: rgb(var(--tinta)); }
+
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 8rem; }
+  body { @apply bg-fundo text-tinta font-sans antialiased; font-feature-settings: "tnum" 0; }
+  h1, h2, h3 { @apply font-display tracking-tight; text-wrap: balance; }
+  :focus-visible { @apply outline-none ring-2 ring-marca ring-offset-2 ring-offset-fundo; }
+  ::selection { background: rgb(var(--marca) / .18); }
+  [x-cloak], [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Componentes
+   --------------------------------------------------------------------- */
+@layer components {
+  /* Botões em pílula (a outra loja usa cantos quadrados) */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primario { @apply btn bg-marca text-white shadow-brilho hover:bg-marca-forte hover:-translate-y-px active:translate-y-0; }
+  :is(.dark, .zona-escura) .btn-primario { @apply text-grafite; }
+  .btn-secundario { @apply btn bg-superficie text-tinta border border-linha hover:border-marca/50 hover:text-marca; }
+  .btn-fantasma { @apply btn text-tinta hover:bg-elevado; }
+  .btn-whatsapp { @apply btn bg-[#1FAF5A] text-white hover:bg-[#178F49]; }
+  .btn-icone { @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-tinta hover:bg-elevado hover:text-marca transition-colors; }
+
+  .campo { @apply w-full h-11 rounded-xl border border-linha bg-superficie px-3.5 text-sm text-tinta placeholder:text-suave/80 focus:border-marca focus:ring-4 focus:ring-marca/15 focus:outline-none transition; }
+  textarea.campo { @apply h-auto py-3; }
+  .campo[aria-invalid="true"] { @apply border-coral focus:border-coral focus:ring-coral/20; }
+  .rotulo { @apply mb-1.5 block text-sm font-semibold text-tinta; }
+
+  .cartao { @apply rounded-2xl bg-superficie border border-linha; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-linha bg-superficie px-3.5 h-9 text-sm font-semibold text-tinta hover:border-marca/50 hover:text-marca transition-colors; }
+  .chip-activo { @apply border-marca bg-marca text-white hover:border-marca hover:text-white; }
+  :is(.dark, .zona-escura) .chip-activo { @apply text-grafite hover:text-grafite; }
+
+  /* Título de secção com a barra inclinada azul→ciano (as diagonais do "AP") */
+  .titulo-seccao { @apply relative pl-4 font-display text-xl sm:text-2xl font-bold text-tinta; }
+  .titulo-seccao::before {
+    content: ''; @apply absolute left-0 top-[0.2em] h-[1em] w-[5px] rounded-sm;
+    background: linear-gradient(180deg, rgb(var(--ciano)), rgb(var(--marca)));
+    transform: skewX(-16deg);
+  }
+  .link { @apply text-marca font-semibold hover:underline underline-offset-4; }
+
+  /* Linha eléctrica: o gradiente do logo como fio de 2px (fim do topo, cabeçalhos) */
+  .linha-electrica { @apply h-0.5 w-full bg-electrico; }
+
+  /* Preço — números tabulares, Sora */
+  .preco { @apply font-display font-extrabold tracking-tight text-tinta; font-variant-numeric: tabular-nums; }
+
+  /* Cartões de números (painel/relatórios): o valor encolhe com a largura do próprio cartão,
+     para "1.499.800,00 Kz" nunca sair do cartão em grelhas de 4–5 colunas. */
+  .kpi { container-type: inline-size; min-width: 0; }
+  .kpi-valor { font-size: 1.25rem; font-size: clamp(1rem, 8cqi, 1.5rem); line-height: 1.2; white-space: nowrap; }
+  .preco-anterior { @apply text-sm text-suave line-through; font-variant-numeric: tabular-nums; }
+
+  /* ===== Selo de desconto — o elemento-assinatura da loja AP =====
+     Paralelogramo inclinado, como os traços do monograma "AP". */
+  .etiqueta {
+    @apply relative inline-flex items-center gap-1 bg-coral px-2.5 py-1 font-display text-xs font-bold text-white;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+  .etiqueta-grande {
+    @apply relative inline-flex flex-col items-start bg-white pl-12 pr-9 py-4 text-[#081648] shadow-flutuante;
+    clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  }
+  .etiqueta-grande::before {
+    content: ''; @apply absolute inset-y-0 left-[18px] w-1.5;
+    background: linear-gradient(180deg, #00C2FF, #005CF0);
+    transform: skewX(-12deg); transform-origin: bottom;
+  }
+
+  /* Estrelas para avaliar: rádios em ordem inversa para o ~ colorir as anteriores */
+  .estrelas-input { @apply inline-flex flex-row-reverse justify-end; }
+  .estrelas-input label { @apply text-linha transition-colors; }
+  .estrelas-input input:checked ~ label,
+  .estrelas-input label:hover,
+  .estrelas-input label:hover ~ label { @apply text-aviso; }
+  .estrelas-input input:checked ~ label svg,
+  .estrelas-input label:hover svg,
+  .estrelas-input label:hover ~ label svg { fill: currentColor; }
+  .estrelas-input input:focus-visible + label { @apply rounded-md ring-2 ring-marca; }
+
+  .selo-novo { @apply inline-flex items-center rounded-full bg-marca px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white; }
+  :is(.dark, .zona-escura) .selo-novo { @apply text-grafite; }
+
+  /* Faixa horizontal com scroll (mobile) e grelha (desktop) */
+  .faixa { @apply flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0; scrollbar-width: none; }
+  .faixa::-webkit-scrollbar { display: none; }
+  .faixa > * { @apply snap-start shrink-0; }
+
+  .prosa { @apply text-[15px] leading-7 text-tinta/90; }
+  .prosa p { @apply mb-4 max-w-prose; }
+  .prosa h2 { @apply mt-8 mb-3 text-xl font-bold; }
+  .prosa ul { @apply mb-4 list-disc pl-5 space-y-1; }
+  .prosa a { @apply link; }
+
+  /* Corpo dos artigos do blog: só filhos directos, para não afectar os cartões de produto embutidos */
+  .artigo { @apply text-[17px] leading-8 text-tinta/90; }
+  .artigo > p { @apply mb-5; }
+  .artigo > h2 { @apply mt-10 mb-3 scroll-mt-40 font-display text-2xl font-bold text-tinta; }
+  .artigo > h3 { @apply mt-8 mb-2 scroll-mt-40 font-display text-xl font-bold text-tinta; }
+  .artigo > ul, .artigo > ol { @apply mb-5 space-y-2 pl-6; }
+  .artigo > ul { @apply list-disc; }
+  .artigo > ol { @apply list-decimal; }
+  .artigo > ul li::marker, .artigo > ol li::marker { @apply text-marca; }
+  .artigo > blockquote { @apply my-6 rounded-r-xl border-l-4 border-marca bg-marca-suave/50 px-5 py-4 text-tinta; }
+  .artigo > table { @apply my-6 block w-full overflow-x-auto text-[15px]; }
+  .artigo > table th, .artigo > table td { @apply border-b border-linha px-3 py-2 text-left align-top; }
+  .artigo > table th { @apply bg-elevado font-semibold; }
+  .artigo > :is(p, ul, ol, blockquote, table) a { @apply font-semibold text-marca underline underline-offset-4 hover:no-underline; }
+  .artigo strong { @apply font-semibold text-tinta; }
+
+  .skeleton { @apply animate-pulse rounded-lg bg-elevado; }
+}
+
+@layer utilities {
+  /* Elementos absolutos (ex.: .sr-only em cabeçalhos de tabela) ficam recortados
+     pelo contentor com scroll em vez de alargarem a página no mobile */
+  .overflow-x-auto, .overflow-auto { position: relative; }
+  .texto-equilibrado { text-wrap: balance; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sem-scrollbar { scrollbar-width: none; }
+  .sem-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-seguro { padding-bottom: env(safe-area-inset-bottom); }
+  /* Seguem o tema real da página, mesmo dentro de uma .zona-escura */
+  html.dark .so-claro, html:not(.dark) .so-escuro { display: none; }
+}
+
+/* Na página de produto (mobile) o WhatsApp sobe acima da barra de compra */
+@media (max-width: 1023px) {
+  body:has([data-barra-compra]) .botao-whatsapp { bottom: 9.5rem; }
+  body:has([data-barra-compra]) .barra-comparar { bottom: 9.5rem; }
+}
+
+/* =====================================================================
+   Gráficos (assets/js/graficos.js) — estilo shadcn/ui charts
+   Paleta categórica validada (dataviz validate_palette.js) contra a
+   superfície clara #ffffff e escura #141a2e. No claro, aqua/amarelo/
+   magenta ficam abaixo de 3:1 → cada gráfico tem "Ver tabela".
+   ===================================================================== */
+:root {
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a;
+  --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #6250d6;
+  --anterior: #a3a9b8;          /* período anterior: cinza de contexto */
+  --grafico-outros: #8b93a7;
+  --grafico-perda: rgb(var(--coral));
+  /* Rampa sequencial (um só tom, claro → escuro); seq-0 = sem dados */
+  --seq-0: rgb(var(--elevado)); --seq-1: #b7d3f6; --seq-2: #86b6ef;
+  --seq-3: #5598e7; --seq-4: #2a78d6; --seq-5: #1c5cab;
+}
+.dark {
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70;
+  --serie-4: #c98500; --serie-5: #d55181; --serie-6: #9085e9;
+  --anterior: #5d6680;
+  --grafico-outros: #6b7493;
+  --seq-1: #1d3357; --seq-2: #184f95; --seq-3: #256abf;
+  --seq-4: #3987e5; --seq-5: #86b6ef;
+}
+
+[data-grafico] { position: relative; min-width: 0; }
+.grafico-svg { display: block; overflow: visible; }
+.grafico-grelha { stroke: rgb(var(--linha)); stroke-width: 1; shape-rendering: crispEdges; }
+.grafico-eixo { fill: rgb(var(--suave)); font-size: 11px; font-variant-numeric: tabular-nums; }
+.grafico-guia { stroke: rgb(var(--suave) / .5); stroke-width: 1; }
+.grafico-ponto { stroke: rgb(var(--superficie)); stroke-width: 2; }
+.grafico-realce { fill: rgb(var(--elevado) / .7); }
+.grafico-fatia { stroke: rgb(var(--superficie)); stroke-width: 2; stroke-linejoin: round; transition: d .15s; cursor: pointer; }
+.grafico-celula { transition: opacity .15s; }
+.grafico-celula:hover { stroke: rgb(var(--tinta)); stroke-width: 1.5; }
+.grafico-centro-valor { fill: rgb(var(--tinta)); font-family: theme('fontFamily.display'); font-size: 22px; font-weight: 800; }
+.grafico-centro-rotulo { fill: rgb(var(--suave)); font-size: 12px; }
+.grafico-vazio { display: flex; align-items: center; justify-content: center; border-radius: .75rem; border: 1px dashed rgb(var(--linha)); color: rgb(var(--suave)); font-size: .875rem; }
+
+.grafico-tooltip {
+  position: absolute; z-index: 20; pointer-events: none; min-width: 9rem; max-width: 18rem;
+  border-radius: .5rem; border: 1px solid rgb(var(--linha)); background: rgb(var(--superficie));
+  padding: .375rem .625rem; font-size: .75rem; box-shadow: 0 12px 32px -8px rgb(0 0 0 / .18);
+}
+.grafico-tooltip-titulo { margin-bottom: .25rem; font-weight: 600; color: rgb(var(--tinta)); }
+.grafico-tooltip-linha { display: flex; align-items: center; gap: .5rem; line-height: 1.6; }
+.grafico-tooltip-nome { color: rgb(var(--suave)); }
+.grafico-tooltip-valor { margin-left: auto; padding-left: .75rem; font-weight: 600; color: rgb(var(--tinta)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grafico-indicador { display: inline-block; height: .625rem; width: .625rem; flex-shrink: 0; border-radius: 2px; }
+
+.grafico-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; font-size: .75rem; color: rgb(var(--suave)); }
+.grafico-legenda > span { display: inline-flex; align-items: center; gap: .375rem; }
+
+.grafico-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; }
+.grafico-legenda-lista { display: grid; gap: .5rem; min-width: 10rem; flex: 1; font-size: .8125rem; }
+.grafico-legenda-lista li { display: flex; align-items: center; gap: .5rem; }
+.grafico-legenda-nome { color: rgb(var(--tinta)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grafico-legenda-pct { margin-left: auto; color: rgb(var(--suave)); font-variant-numeric: tabular-nums; }
+
+.grafico-ranking { display: grid; gap: .625rem; }
+.grafico-ranking-linha { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto; align-items: center; gap: .75rem; font-size: .8125rem; border-radius: .5rem; }
+.grafico-ranking-linha:hover .grafico-ranking-pista { background: rgb(var(--elevado)); }
+.grafico-ranking-rotulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgb(var(--tinta)); }
+.grafico-ranking-pista { display: block; height: 1.25rem; border-radius: .375rem; background: rgb(var(--elevado) / .55); transition: background .15s; }
+.grafico-ranking-barra { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.grafico-ranking-valor { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgb(var(--tinta)); }
+.grafico-ranking-pct { margin-left: .25rem; font-weight: 500; color: rgb(var(--suave)); }
+
+.grafico-escala { margin-top: .5rem; display: flex; align-items: center; justify-content: flex-end; gap: 3px; font-size: .6875rem; color: rgb(var(--suave)); }
+.grafico-escala span:first-child { margin-right: .25rem; } .grafico-escala span:last-child { margin-left: .25rem; }
+.grafico-escala-passo { height: .75rem; width: .75rem; border-radius: 2px; }
+
+.grafico-tabela { max-height: 20rem; overflow: auto; border-radius: .75rem; border: 1px solid rgb(var(--linha)); }
+.grafico-tabela table { width: 100%; font-size: .8125rem; }
+.grafico-tabela th { position: sticky; top: 0; background: rgb(var(--elevado)); padding: .5rem .75rem; font-weight: 600; font-size: .75rem; color: rgb(var(--suave)); white-space: nowrap; }
+.grafico-tabela td { padding: .4rem .75rem; border-top: 1px solid rgb(var(--linha)); white-space: nowrap; }
+
+@media (max-width: 639px) {
+  .grafico-ranking-linha { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) auto; }
+}
