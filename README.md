@@ -40,7 +40,7 @@ Variáveis de ambiente (já com valores por omissão no `docker-compose.yml`):
 **Entrar com o Google:** em [console.cloud.google.com](https://console.cloud.google.com) → *APIs e serviços* →
 *Ecrã de consentimento OAuth* (tipo Externo, âmbitos `openid`, `email`, `profile`, publicar a app) →
 *Credenciais* → *Criar ID do cliente OAuth* → **Aplicação Web**, com o URI de redireccionamento autorizado
-`https://<domínio>/entrar/google/retorno` (e `http://localhost/diotekno-loja/loja-online/entrar/google/retorno` para testes no XAMPP).
+`https://<domínio>/entrar/google/retorno` (e `http://localhost/arsenio-e-commerce/entrar/google/retorno` para testes no XAMPP).
 Copiar o ID e o segredo para as variáveis acima. Uma conta Google cujo email já existe na loja fica ligada
 a essa conta; as contas novas não têm senha até o cliente a definir em *Os meus dados*.
 

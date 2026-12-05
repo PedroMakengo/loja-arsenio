@@ -145,7 +145,7 @@ AMBIENTE=prod
 PAGAMENTOS_SIMULADOS=0
 
 # Endereço público do site, sem barra no fim (usado nos links dos emails do cron)
-URL_SITE=https://O-SEU-DOMINIO.ao
+URL_SITE=https://koteka.totanga.site
 
 # Base de dados — cPanel > Bases de dados MySQL. O nome e o utilizador levam o prefixo da conta.
 DB_HOST=localhost
@@ -167,12 +167,13 @@ SMTP_SENHA=
 # Assinatura do webhook dos pagamentos (gerado aleatoriamente — partilhar só com o operador)
 SEGREDO_WEBHOOK=%s
 
-# Entrar com o Google (opcional). No Google Cloud Console acrescentar o URI autorizado:
-#   https://O-SEU-DOMINIO.ao/entrar/google/retorno
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
+# Entrar com o Google — copiado do .env local (o mesmo cliente OAuth serve localhost e produção).
+# No Google Cloud Console este URI tem de estar em "URIs de redireccionamento autorizados".
+GOOGLE_CLIENT_ID=%s
+GOOGLE_CLIENT_SECRET=%s
+GOOGLE_REDIRECT_URI=https://koteka.totanga.site/entrar/google/retorno
 ENV;
-file_put_contents($saida . '/.env.producao', sprintf($env, bin2hex(random_bytes(32))) . "\n");
+file_put_contents($saida . '/.env.producao', sprintf($env, bin2hex(random_bytes(32)), GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET) . "\n");
 
 // ---------------------------------------------------------------------
 // 4. ZIP do projecto (sem ferramentas de desenvolvimento nem dados locais)

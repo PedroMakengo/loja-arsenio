@@ -10,7 +10,7 @@ if (!\Core\Google::activo()) {
 $linkGoogle = url('/entrar/google' . ($voltar !== '/conta' ? '?voltar=' . urlencode($voltar) : ''));
 ?>
 <div class="mt-6">
-    <a href="<?= e($linkGoogle) ?>" class="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-linha bg-white px-4 text-base font-semibold text-[#1f1f1f] shadow-sm transition hover:bg-[#f8f9fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--marca))] focus-visible:ring-offset-2">
+    <a href="<?= e($linkGoogle) ?>" class="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-linha bg-white px-4 text-base font-semibold text-[#1f1f1f] shadow-sm transition hover:bg-[#f8f9fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--marca))] focus-visible:ring-offset-2">
         <?php require RAIZ . '/app/Views/partials/google-logo.php'; ?>
         <span>Continuar com o Google</span>
     </a>
